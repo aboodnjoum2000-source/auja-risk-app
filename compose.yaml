@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-aboodnjoum2000@gmail.com}
+      ADMIN_NAME: ${ADMIN_NAME:-عبد الرحمن نجوم}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set the administrator password in .env}
+      APP_ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
+      PUBLIC_VIEWING: ${PUBLIC_VIEWING:-true}
+      NODE_ENV: production
+      TRUST_PROXY: 'true'
+    volumes:
+      - risk_data:/app/data
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  risk_data:
+  caddy_data:
+  caddy_config:

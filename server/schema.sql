@@ -1,0 +1,81 @@
+CREATE TABLE IF NOT EXISTS `audit_logs` (
+	`id` text PRIMARY KEY NOT NULL,
+	`actor_email` text NOT NULL,
+	`action` text NOT NULL,
+	`entity_type` text NOT NULL,
+	`entity_id` text,
+	`old_value` text,
+	`new_value` text,
+	`created_at` text NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `features` (
+	`id` text PRIMARY KEY NOT NULL,
+	`map_id` text DEFAULT 'auja' NOT NULL,
+	`kind` text NOT NULL,
+	`name` text NOT NULL,
+	`category` text,
+	`subtype` text,
+	`risk_type` text,
+	`likelihood` integer,
+	`impact` integer,
+	`risk_score` integer,
+	`risk_level` text,
+	`status` text,
+	`verification_status` text DEFAULT 'يحتاج تحقق' NOT NULL,
+	`source` text,
+	`notes` text,
+	`geometry` text NOT NULL,
+ `extra_data` text,
+	`visible` integer DEFAULT 1 NOT NULL,
+	`created_by` text NOT NULL,
+	`created_at` text NOT NULL,
+	`updated_at` text NOT NULL,
+	`deleted_at` text,
+	`deleted_by` text
+);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `layers` (
+	`id` text PRIMARY KEY NOT NULL,
+	`map_id` text NOT NULL,
+	`key` text NOT NULL,
+	`name` text NOT NULL,
+	`visible` integer DEFAULT 1 NOT NULL,
+	`sort_order` integer DEFAULT 0 NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `maps` (
+	`id` text PRIMARY KEY NOT NULL,
+	`name` text NOT NULL,
+	`description` text,
+	`region` text NOT NULL,
+	`visible` integer DEFAULT 1 NOT NULL,
+	`created_at` text NOT NULL,
+	`updated_at` text NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `users` (
+	`email` text PRIMARY KEY NOT NULL,
+	`display_name` text NOT NULL,
+	`role` text DEFAULT 'viewer' NOT NULL,
+	`active` integer DEFAULT 1 NOT NULL,
+	`created_at` text NOT NULL,
+	`password_hash` text,
+ `last_login_at` text
+);
+
+CREATE TABLE IF NOT EXISTS `backups` (
+	`id` text PRIMARY KEY NOT NULL,
+	`created_by` text NOT NULL,
+	`created_at` text NOT NULL,
+	`item_count` integer NOT NULL,
+	`map_id` text NOT NULL DEFAULT 'auja',
+ `payload` text NOT NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, email TEXT NOT NULL REFERENCES users(email), expires_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS features_map ON features(map_id,visible,deleted_at);
+CREATE INDEX IF NOT EXISTS sessions_email ON sessions(email);
+
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);

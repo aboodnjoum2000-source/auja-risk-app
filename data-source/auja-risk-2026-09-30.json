@@ -1,0 +1,1721 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "efb19db4-d903-47b2-9579-22955821c67d",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.443847,
+              31.938992
+            ],
+            [
+              35.439813,
+              31.939976
+            ],
+            [
+              35.441229,
+              31.946025
+            ],
+            [
+              35.447667,
+              31.95109
+            ],
+            [
+              35.453074,
+              31.950179
+            ],
+            [
+              35.454812,
+              31.945606
+            ],
+            [
+              35.443847,
+              31.938992
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "entityType": "AREA",
+        "name": "الحزام الغربي (العوجا)",
+        "category": "مناطق الخطر",
+        "verification": "مؤكد",
+        "source": "وحدة ادارة مخاطر الكوارث ( العوجا)",
+        "infoDate": "2026-05-13",
+        "lastVerified": "2026-09-15",
+        "notes": "تحتاج متابعة مستمرة وتدريب سكان المنطقة على الاستجابة",
+        "description": "قيام المستوطنين بالاعتداء على هذه التجمعات السكانية بين الحين والاخر بحجة سرقة اغنام المستوطنين نظرا لانعزالها وبعدها عن مركز البلدة",
+        "updatedAt": "2026-09-30T00:26:34.442Z",
+        "riskOrigin": "مرتبط بالاحتلال",
+        "hazardType": "اعتداءات المستوطنين",
+        "riskSource": "المستوطنين",
+        "risk": "high",
+        "likelihood": 3,
+        "impact": 4,
+        "score": 12,
+        "weaknesses": "ضعف الانارة , ضعف التنسيق , ضعف الاتصال والتواصل مع طواقم الاستجابة , قلة المعرفة بالاسعافات الاولية والاستجابة الاولية للحرائق",
+        "exposed": "",
+        "siteType": "اعتداءات المستوطنين"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3345e170-7475-43bc-9bc6-f0a490e8f376",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.453653,
+              31.949886
+            ],
+            [
+              35.460691,
+              31.951526
+            ],
+            [
+              35.460176,
+              31.953238
+            ],
+            [
+              35.453246,
+              31.951198
+            ],
+            [
+              35.453653,
+              31.949886
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "entityType": "AREA",
+        "name": "الحزام الشمال غربي",
+        "category": "مناطق الخطر",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:22:01.781Z",
+        "hazardType": "اعتداءات للمستوطنين",
+        "risk": "high",
+        "likelihood": 4,
+        "impact": 3,
+        "score": 12,
+        "weaknesses": "",
+        "exposed": "",
+        "siteType": "اعتداءات للمستوطنين"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "524494ce-9dbd-4bb2-b503-be5add95fd4b",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.46324,
+              31.952067
+            ],
+            [
+              35.464506,
+              31.952144
+            ],
+            [
+              35.464479,
+              31.951165
+            ],
+            [
+              35.463164,
+              31.951152
+            ],
+            [
+              35.46324,
+              31.952067
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "المركز البيئي",
+        "category": "نقطة طوارئ",
+        "risk": "low",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": 5,
+        "impact": 5,
+        "score": 25,
+        "roadStatus": "",
+        "pointStatus": "معتمدة",
+        "description": "تم اعتماد المركز البيئي ليكون نقطة طوارئ لبلدة العوجا ومستشفى في المستقبل",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T22:55:22.637Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1916ba71-06de-4121-84a5-8c1e3faf3256",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.46317,
+              31.951115
+            ],
+            [
+              35.46317,
+              31.948346
+            ],
+            [
+              35.46435,
+              31.94841
+            ],
+            [
+              35.464468,
+              31.951115
+            ],
+            [
+              35.46317,
+              31.951115
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "منطقة اخلاء لتعدد المواقع متعددة الغرف",
+        "category": "منطقة إخلاء",
+        "risk": "high",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "تم تقييمها",
+        "description": "في حالة حدوث تهجير جماعي في العوجا او المناطق المجاورة , تم اقتراح مدرسة البنات ,ملعب العوجا , مدرسة الوكالة لتكون مراكز ايواء",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T22:56:51.705Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "a9abb45d-490f-466c-b70f-ccc824557d7c",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.460885,
+              31.950593
+            ],
+            [
+              35.454168,
+              31.948972
+            ],
+            [
+              35.453203,
+              31.949591
+            ],
+            [
+              35.453675,
+              31.949992
+            ],
+            [
+              35.460584,
+              31.951486
+            ],
+            [
+              35.460541,
+              31.952925
+            ],
+            [
+              35.4617,
+              31.952743
+            ],
+            [
+              35.460885,
+              31.950593
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "entityType": "AREA",
+        "name": "",
+        "category": "مناطق الخطر",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:22:17.533Z",
+        "hazardType": "اعتداءات المستوطنين",
+        "risk": "medium",
+        "likelihood": null,
+        "impact": 2,
+        "score": null,
+        "weaknesses": "",
+        "exposed": "",
+        "siteType": "اعتداءات المستوطنين"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "6d61d32f-747a-4964-90ee-89b896631cbb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.43584346771241,
+          31.948845966896826
+        ]
+      },
+      "properties": {
+        "name": "موقع عسكري قديم تم استحداثه غرب العوجا",
+        "category": "المواقع العسكرية الثابتة المنشورة",
+        "risk": "high",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:02:53.449Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "905443d0-6b8d-49e9-9b84-7aac18ea9f49",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.423719882965095,
+          31.943872428814814
+        ]
+      },
+      "properties": {
+        "name": "مغلق من المستوطنين",
+        "category": "مغلق",
+        "risk": "high",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": 5,
+        "impact": 5,
+        "score": 25,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "خطر اعتداء المستوطنين على المارين بهذا الطريق",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:03:40.737Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "eeee1723-ca25-4379-8023-e2ce734cf57a",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.447559,
+            31.951758
+          ],
+          [
+            35.448611,
+            31.950793
+          ],
+          [
+            35.449362,
+            31.95052
+          ],
+          [
+            35.449727,
+            31.950501
+          ],
+          [
+            35.449641,
+            31.950064
+          ],
+          [
+            35.451529,
+            31.949645
+          ],
+          [
+            35.451787,
+            31.949408
+          ],
+          [
+            35.452194,
+            31.949117
+          ],
+          [
+            35.452173,
+            31.948789
+          ],
+          [
+            35.452194,
+            31.948479
+          ],
+          [
+            35.452259,
+            31.947987
+          ],
+          [
+            35.45243,
+            31.947586
+          ],
+          [
+            35.452473,
+            31.947331
+          ],
+          [
+            35.453053,
+            31.946858
+          ],
+          [
+            35.453954,
+            31.946311
+          ],
+          [
+            35.454662,
+            31.945783
+          ],
+          [
+            35.455617,
+            31.943973
+          ]
+        ]
+      },
+      "properties": {
+        "name": "",
+        "category": "الأودية ومجاري السيول",
+        "risk": "low",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:04:56.829Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "6a597149-a767-4860-909f-c06e7c564d29",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.448863,
+            31.950697
+          ],
+          [
+            35.44926,
+            31.950588
+          ],
+          [
+            35.449442,
+            31.950501
+          ],
+          [
+            35.44956,
+            31.950428
+          ],
+          [
+            35.449614,
+            31.950342
+          ],
+          [
+            35.449646,
+            31.950237
+          ],
+          [
+            35.449609,
+            31.950137
+          ]
+        ]
+      },
+      "properties": {
+        "name": "انجراف من السيول",
+        "category": "الأودية ومجاري السيول",
+        "risk": "high",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:05:34.061Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "aacb4634-7348-4d37-b07f-aaf762b88970",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.408249,
+              31.93492
+            ],
+            [
+              35.424299,
+              31.943375
+            ],
+            [
+              35.402927,
+              31.951974
+            ],
+            [
+              35.394516,
+              31.955326
+            ],
+            [
+              35.393486,
+              31.946727
+            ],
+            [
+              35.408249,
+              31.93492
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "entityType": "AREA",
+        "name": "راس العوجا",
+        "category": "مناطق الخطر",
+        "verification": "مؤكد",
+        "source": "فريق الكوارث",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "تم تهجير ما يقارب 300 عائلة فلسطينية من منطقة راس العوجا وتم احتلالها من قبل المستوطنين",
+        "updatedAt": "2026-09-30T01:03:48.813Z",
+        "riskOrigin": "مرتبط بالاحتلال",
+        "hazardType": "إغلاق مداخل أو طرق",
+        "riskSource": "",
+        "risk": "high",
+        "likelihood": 5,
+        "impact": 5,
+        "score": 25,
+        "weaknesses": "اغلاق",
+        "exposed": "",
+        "siteType": "إغلاق مداخل أو طرق"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "78c2a4a9-be57-49da-a536-89c70e31454e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.42189598083497,
+          31.948362551594677
+        ]
+      },
+      "properties": {
+        "name": "ييتاف",
+        "category": "البؤر والمستوطنات الاستيطانية",
+        "operator": "",
+        "risk": "high",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:33:21.513Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "084eb9cc-8ab3-454d-af97-58c78bcbecd3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.45605659484864,
+          31.966349238768196
+        ]
+      },
+      "properties": {
+        "name": "نعران",
+        "category": "البؤر والمستوطنات الاستيطانية",
+        "operator": "",
+        "risk": "high",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:34:20.529Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f8fdeaf9-5830-4921-8844-7e92e9adc2b9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.469478,
+            31.938378
+          ],
+          [
+            35.46995,
+            31.940656
+          ],
+          [
+            35.470026,
+            31.942405
+          ],
+          [
+            35.47009,
+            31.944473
+          ],
+          [
+            35.470009,
+            31.946229
+          ],
+          [
+            35.469972,
+            31.946489
+          ],
+          [
+            35.46987,
+            31.946735
+          ],
+          [
+            35.469747,
+            31.946931
+          ],
+          [
+            35.469607,
+            31.947236
+          ],
+          [
+            35.469468,
+            31.947527
+          ],
+          [
+            35.469409,
+            31.947778
+          ],
+          [
+            35.469403,
+            31.948224
+          ],
+          [
+            35.469441,
+            31.948766
+          ],
+          [
+            35.469376,
+            31.949418
+          ],
+          [
+            35.469221,
+            31.950315
+          ],
+          [
+            35.469151,
+            31.950616
+          ],
+          [
+            35.469135,
+            31.951062
+          ],
+          [
+            35.469285,
+            31.953093
+          ],
+          [
+            35.469393,
+            31.954897
+          ],
+          [
+            35.469639,
+            31.956496
+          ],
+          [
+            35.469881,
+            31.957748
+          ],
+          [
+            35.470052,
+            31.958645
+          ],
+          [
+            35.470111,
+            31.958896
+          ],
+          [
+            35.470106,
+            31.959041
+          ],
+          [
+            35.470085,
+            31.95931
+          ],
+          [
+            35.469956,
+            31.960353
+          ]
+        ]
+      },
+      "properties": {
+        "name": "شارع 90",
+        "category": "الطرق والطرق الفرعية",
+        "operator": "",
+        "risk": "medium",
+        "verification": "مؤكد",
+        "hazardType": "",
+        "likelihood": null,
+        "impact": null,
+        "score": null,
+        "roadStatus": "",
+        "pointStatus": "",
+        "description": "",
+        "population": "",
+        "homes": "",
+        "access": "",
+        "vulnerable": "",
+        "weaknesses": "",
+        "resources": "",
+        "notes": "",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "editor": "",
+        "updatedAt": "2026-09-29T23:35:57.005Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "f8ff70d3-80ec-40ec-813b-d29377204078",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46288013458253,
+          31.946205980623304
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "عيادة العوجا الحكومية",
+        "category": "المرافق المجتمعية",
+        "verification": "معلومة ميدانية",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "عيادة تقدم الخدمات الاساسية للاطفال والامراض المزمنة وصرف محدود للادوية",
+        "updatedAt": "2026-09-30T00:00:58.497Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "منشأة حكومية",
+        "iconKey": "building",
+        "operator": "وزارة الصحة",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "265fd4c5-a6a9-4cb6-8993-431f643eacad",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.462424159049995,
+          31.946424716928835
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "د بلال جماعات",
+        "category": "الصحة والإسعاف",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:01:24.785Z",
+        "parentCategory": "الصحة والإسعاف",
+        "siteType": "عيادة",
+        "iconKey": "medical",
+        "operator": "",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "22f47039-5864-4882-b47a-09bf76c1f456",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4518347978592,
+          31.946716352565467
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "محمد جماعات",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:02:01.117Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "طوارئ العوجا",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "972504c3-f824-4322-8cb7-10260842982b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.450949668884284,
+          31.947490706703956
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "عهد كعابنة",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:02:32.173Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "طوارئ العوجا\\الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "589148d3-2e7c-44d0-bd48-b52a370279b1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4653424024582,
+          31.950136505048498
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "وسيم نجوم",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:03:34.413Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "aeb1b046-5d5d-475a-994c-c97e0185ffe4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.466130971908576,
+          31.950391488633542
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "محمود نجوم",
+        "category": "الموارد والتجهيزات",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:04:17.120Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "طوارئ العوجا\\الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "6f2c484a-b017-457a-bb8d-cc0c0b0485b0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.462402701377876,
+          31.951384798496953
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "عبد الرؤوف نسر",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:05:06.424Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "طوارئ العوجا\\الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "30b9f16c-86aa-49ff-8e05-ef997c581ff1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46786904335023,
+          31.952364619321763
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "عبد الرحمن نجوم",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "حقيبة اسعاف وطوارئ \nحقيبة اسعاف اولي \nحقيبة انعاش قلبي ورئتين \nجهاز AED",
+        "updatedAt": "2026-09-30T00:05:55.693Z",
+        "resourceType": "معدات إسعاف",
+        "siteType": "معدات إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "3",
+        "readiness": "غير معروف",
+        "responsible": "طوارئ العوجا\\الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e7bbf931-8832-43a7-9fff-b898c15461c9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46434998512269,
+          31.956158991121598
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "كامل كعابنة",
+        "category": "الموارد والتجهيزات",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:06:18.961Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "86b2bafd-ffc8-485b-8fc6-20ab8021fde3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46278357505799,
+          31.949265329622985
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "مالك باسم عرينات",
+        "category": "الموارد والتجهيزات",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "حقيبة اسعاف اولي",
+        "updatedAt": "2026-09-30T00:06:48.317Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "1",
+        "readiness": "غير معروف",
+        "responsible": "طوارئ العوجا\\الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "5fe7cfce-e65a-4207-bd15-4aae482056a4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46147465705872,
+          31.9472775902512
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "خضرة +سندس زواهرة",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "حقيبتين اسعاف اولي",
+        "updatedAt": "2026-09-30T00:07:34.369Z",
+        "resourceType": "حقيبة إسعاف",
+        "siteType": "حقيبة إسعاف",
+        "iconKey": "firstaid",
+        "quantity": "2",
+        "readiness": "جاهز",
+        "responsible": "طوارئ العوجا\\الهلال الاحمر",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b0b92b5b-3599-46fb-800e-823ee605772d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46408712863923,
+          31.952829515767156
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "نقطة ادارة الكوارث \\ الاسعاف والطوارئ",
+        "category": "الهلال الأحمر الفلسطيني",
+        "verification": "مؤكد",
+        "source": "الفريق نفسه",
+        "infoDate": "2026-09-30",
+        "lastVerified": "2026-09-25",
+        "notes": "",
+        "description": "غرفة ادارة الكوارث والاسعاف الاولي والطوارئ في العوجا \nوغرفة العمليات",
+        "updatedAt": "2026-09-30T00:11:13.925Z",
+        "parentCategory": "الهلال الأحمر الفلسطيني",
+        "siteType": "نقطة إسعاف وطوارئ",
+        "iconKey": "ambulance",
+        "operator": "الهلال الأحمر الفلسطيني",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "الاسعاف والطوارئ وادارة مخاطر الكوارث",
+        "hours": "",
+        "phone": "0568145896"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2e44c519-6e7a-4cb9-91bb-9a327036cec0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46373307704926,
+          31.95171865352699
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "مركز العوجا الطبي (الطوارئ )",
+        "category": "الصحة والإسعاف",
+        "verification": "معلومة ميدانية",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "مشروع مستقبلي قيد التنفيذ بجهود البلدية والشركاء",
+        "updatedAt": "2026-09-30T00:14:57.401Z",
+        "parentCategory": "الصحة والإسعاف",
+        "siteType": "مركز صحي",
+        "iconKey": "medical",
+        "operator": "البلدية",
+        "operationalStatus": "غير فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "خدمات الاسعاف والطوارئ والطب",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "a32ec20e-6dd0-4bd5-8f38-b3c7027d123d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46196818351746,
+          31.93317332781761
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "عومر وابنائه",
+        "category": "السياق الميداني",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:15:55.889Z",
+        "parentCategory": "السياق الميداني",
+        "siteType": "بؤرة استيطانية",
+        "iconKey": "context",
+        "operator": "",
+        "operationalStatus": "",
+        "pointStatus": "",
+        "access": "مستحيل",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "a129b8fc-3332-49b1-becb-478f1ee2f31e",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.455241,
+              31.938942
+            ],
+            [
+              35.457044,
+              31.94091
+            ],
+            [
+              35.460241,
+              31.941384
+            ],
+            [
+              35.46185,
+              31.940455
+            ],
+            [
+              35.465305,
+              31.941129
+            ],
+            [
+              35.468051,
+              31.94009
+            ],
+            [
+              35.468223,
+              31.938195
+            ],
+            [
+              35.461936,
+              31.936811
+            ],
+            [
+              35.456829,
+              31.936592
+            ],
+            [
+              35.454812,
+              31.937284
+            ],
+            [
+              35.455241,
+              31.938942
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "entityType": "AREA",
+        "name": "",
+        "category": "مناطق الخطر",
+        "verification": "معلومة ميدانية",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "بؤرة تم استحداثها حديثا , يقوم هذا المستوطن باطلاق طائرة بدون طيار حول المنازل المحددة بالقرب من البؤرة بهدف المضايقات",
+        "updatedAt": "2026-09-30T00:18:00.833Z",
+        "hazardType": "اعتداء وتضييق",
+        "risk": "medium",
+        "likelihood": 4,
+        "impact": 2,
+        "score": 8,
+        "weaknesses": "صعوبة الوصول",
+        "exposed": "",
+        "siteType": "اعتداء وتضييق"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "d3eaed85-cbc8-41c1-9432-6c21ab91b7d6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46356678009034,
+          31.948789487067618
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "مدرسة وكالة الغوث",
+        "category": "المرافق المجتمعية",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:27:53.049Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "مدرسة",
+        "iconKey": "school",
+        "operator": "جهة أخرى",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "06a9d258-4f35-4f81-b547-f50db40e8cba",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46410322189332,
+          31.95093414923786
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "مدرسة بنات العوجا الحكومية",
+        "category": "المرافق المجتمعية",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:28:09.413Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "مدرسة",
+        "iconKey": "school",
+        "operator": "",
+        "operationalStatus": "",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "88fb1afd-5847-4704-8a66-18bc4a8002ac",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46701073646546,
+          31.955916628783402
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "مدرسة ذكور العوجا",
+        "category": "المرافق المجتمعية",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:28:35.656Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "مدرسة",
+        "iconKey": "school",
+        "operator": "جهة أخرى",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "7d63fc40-5e19-4824-ad1c-89c374ab752f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46428561210633,
+          31.953308166361303
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "شرطة العوجا",
+        "category": "المرافق المجتمعية",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:57:51.657Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "منشأة حكومية",
+        "iconKey": "building",
+        "operator": "الشرطة الفلسطينية",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "68fe84c2-37f7-4233-9a8a-774a3b42cb2f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.468915104866035,
+          31.952320072022324
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "صيدلية العوجا الكبرى",
+        "category": "الصحة والإسعاف",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:30:56.008Z",
+        "parentCategory": "الصحة والإسعاف",
+        "siteType": "صيدلية",
+        "iconKey": "pharmacy",
+        "operator": "جهة أخرى",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "صيدلية وبيطرية",
+        "hours": "7-23",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "23d4d177-4c20-4e9e-9773-d9f6e93655ad",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46456992626191,
+          31.94921019463158
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "د يزن نجوم",
+        "category": "الصحة والإسعاف",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:31:32.997Z",
+        "parentCategory": "الصحة والإسعاف",
+        "siteType": "عيادة",
+        "iconKey": "medical",
+        "operator": "جهة أخرى",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "9d07372b-79e3-4bcf-a869-c8059fcf7220",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.469408631324775,
+          31.9525386668121
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "بئر",
+        "category": "الخدمات الأساسية",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T00:32:10.409Z",
+        "parentCategory": "الخدمات الأساسية",
+        "siteType": "بئر مياه",
+        "iconKey": "water",
+        "operator": "",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "d926e73b-9502-4c86-9de8-a19c43be8426",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.45898020267487,
+          31.94926640329667
+        ]
+      },
+      "properties": {
+        "entityType": "RESOURCE",
+        "name": "خزان العوجا",
+        "category": "الموارد والتجهيزات",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "خزان يمد العوجا بالمياه عن طريق مياه مكاروت",
+        "updatedAt": "2026-09-30T00:33:01.425Z",
+        "resourceType": "خزان مياه",
+        "siteType": "خزان مياه",
+        "iconKey": "water",
+        "quantity": "1",
+        "readiness": "جاهز",
+        "responsible": "بلدية العوجا",
+        "lastInspection": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "97d26ea0-40dc-4eca-b4e5-8b83135ce193",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.46386182308198,
+          31.952417130427715
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "مخزن معدات المتطوعين",
+        "category": "الدفاع المدني الفلسطيني",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "مخزن معدات المتطوعين والدفاع المدني ( اطفاء انقاذ اخلاء )",
+        "updatedAt": "2026-09-30T00:59:00.136Z",
+        "parentCategory": "الدفاع المدني الفلسطيني",
+        "siteType": "مخزن معدات المتطوعين",
+        "iconKey": "unknown",
+        "operator": "الدفاع المدني",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "6215d98e-f3d1-41cf-8dac-52b1b6a0d5b0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.463947653770454,
+          31.95290870663571
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "بلدية العوجا",
+        "category": "المرافق المجتمعية",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T01:00:18.572Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "منشأة حكومية",
+        "iconKey": "building",
+        "operator": "البلدية/المجلس القروي",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "6e613e47-01c6-4a54-ad40-1140ca97d1b0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.44974803924561,
+          31.94397799535792
+        ]
+      },
+      "properties": {
+        "entityType": "POINT",
+        "name": "مصنع باطون",
+        "category": "المرافق المجتمعية",
+        "verification": "يحتاج تحقق",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "",
+        "updatedAt": "2026-09-30T01:01:36.353Z",
+        "parentCategory": "المرافق المجتمعية",
+        "siteType": "مصنع/منشأة صناعية",
+        "iconKey": "unknown",
+        "operator": "",
+        "operationalStatus": "فعالة",
+        "pointStatus": "",
+        "access": "",
+        "services": "",
+        "hours": "",
+        "phone": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2f2c4ac2-60e2-4c1d-83df-7f4f0fbafcb3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.440623,
+              31.944074
+            ],
+            [
+              35.442479,
+              31.945835
+            ],
+            [
+              35.443901,
+              31.944925
+            ],
+            [
+              35.441412,
+              31.943095
+            ],
+            [
+              35.440623,
+              31.944074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "entityType": "AREA",
+        "name": "منطقة العوجا منزل السيد ابو خربيش",
+        "category": "مناطق الخطر",
+        "verification": "مؤكد",
+        "source": "",
+        "infoDate": "",
+        "lastVerified": "",
+        "notes": "",
+        "description": "مضايقات من المستوطنين",
+        "updatedAt": "2026-09-30T01:03:14.228Z",
+        "riskOrigin": "مرتبط بالاحتلال",
+        "hazardType": "نزوح أو إخلاء محتمل",
+        "riskSource": "",
+        "risk": "high",
+        "likelihood": 4,
+        "impact": 5,
+        "score": 20,
+        "weaknesses": "",
+        "exposed": "",
+        "siteType": "نزوح أو إخلاء محتمل"
+      }
+    }
+  ]
+}
