@@ -9,6 +9,7 @@ import * as users from './routes/users.ts';
 import * as backups from './routes/backups.ts';
 import * as geojson from './routes/import-geojson.ts';
 import * as maps from './routes/maps.ts';
+import * as incidents from './routes/incidents.ts';
 import { OWNER_EMAIL } from './config.ts';
 import { db } from './db.ts';
 import * as original from './routes/import-original-map.ts';
@@ -22,7 +23,7 @@ if(!db.prepare("SELECT value FROM settings WHERE key='source_imported'").first()
 }
 
 const root=resolve('dist');
-const routes: Record<string, any> = { '/api/data':data, '/api/maps':maps, '/api/import-geojson':geojson, '/api/users':users, '/api/backups':backups, '/api/import-original-map':original, '/api/auth/login':{POST:login}, '/api/auth/logout':{POST:logout}, '/api/auth/me':{GET:me}, '/api/auth/password':{POST:changePassword} };
+const routes: Record<string, any> = { '/api/incidents':incidents, '/api/data':data, '/api/maps':maps, '/api/import-geojson':geojson, '/api/users':users, '/api/backups':backups, '/api/import-original-map':original, '/api/auth/login':{POST:login}, '/api/auth/logout':{POST:logout}, '/api/auth/me':{GET:me}, '/api/auth/password':{POST:changePassword} };
 const rates=new Map<string,{count:number;reset:number}>();
 function limited(key:string,limit:number,windowMs:number){const now=Date.now();const item=rates.get(key);if(!item||item.reset<now){rates.set(key,{count:1,reset:now+windowMs});return false}item.count++;return item.count>limit}
 const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json','.ico':'image/x-icon'};

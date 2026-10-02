@@ -1,7 +1,7 @@
 {
-  "date": "2026-09-30T16:44:46.637Z",
+  "date": "2026-10-02T02:13:02.707Z",
   "status": "passed",
-  "checks": 47,
+  "checks": 59,
   "results": [
     "Original 40 features imported on first boot",
     "Visitors receive no administration data",
@@ -21,6 +21,16 @@
     "Viewer writes denied at /api/import-geojson",
     "Viewer DELETE denied",
     "Viewer PATCH denied",
+    "Incident details private to admin",
+    "Viewer cannot create or edit incidents",
+    "Invalid incident coordinates rejected",
+    "Unknown response team rejected",
+    "Owner creates incident with precise coordinates",
+    "Incident retains coordinates and unknown responders",
+    "Owner records volunteers and on-duty teams",
+    "Shared incident includes coordinates, map and agency without claiming dispatch",
+    "Field context includes settlements, checkpoints and restrictions",
+    "Legacy classifications resolve distinct symbols",
     "Administrator can create an area",
     "Risk calculated by server as 4×5=20",
     "Unclosed polygon rejected",
@@ -30,6 +40,7 @@
     "Owner can edit geometry",
     "Owner can create a separate map",
     "Private map cannot be read by visitors",
+    "Events scoped to their own map",
     "GeoJSON import handles areas and points",
     "Invalid import rejected as a whole",
     "Invalid batch caused no partial writes",
@@ -48,6 +59,7 @@
     "Automatic full database backup exists",
     "Data and session persist after server restart",
     "Second map persists after restart",
+    "Incident and responder data persist after restart",
     "PWA manifest served",
     "Service worker built with static assets and excludes API cache"
   ]

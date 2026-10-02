@@ -24,6 +24,17 @@ try{
  response=await api('/api/auth/login','POST',{email:'viewer@example.test',password:vpassword});const viewer=response.cookie;ok('Submitted role escalation ignored',response.body.role==='viewer');
  for(const path of ['/api/data','/api/users','/api/maps','/api/backups','/api/import-original-map','/api/import-geojson'])ok(`Viewer writes denied at ${path}`,(await api(path,'POST',{},viewer)).status===403);
  ok('Viewer DELETE denied',(await api('/api/data?id=src-001','DELETE',undefined,viewer)).status===403);ok('Viewer PATCH denied',(await api('/api/data?id=src-001','PATCH',{visible:false},viewer)).status===403);
+ const event={event_type:'إسعاف',agency:'الهلال الأحمر الفلسطيني',description:'بلاغ اختبار',latitude:31.95,longitude:35.46,status:'جديد',ambulance_team:'لم يتحدد بعد',civil_defense_team:'لم يتحدد بعد',response_notes:''};
+ ok('Incident details private to admin',(await api('/api/incidents')).status===403&&(await api('/api/incidents','GET',undefined,viewer)).status===403);
+ ok('Viewer cannot create or edit incidents',(await api('/api/incidents','POST',event,viewer)).status===403&&(await api('/api/incidents?id=bad','PATCH',event,viewer)).status===403);
+ ok('Invalid incident coordinates rejected',(await api('/api/incidents','POST',{...event,latitude:91},admin)).status===400);
+ ok('Unknown response team rejected',(await api('/api/incidents','POST',{...event,ambulance_team:'automatic'},admin)).status===400);
+ response=await api('/api/incidents','POST',event,admin);const incidentId=response.body.id;ok('Owner creates incident with precise coordinates',response.status===200&&incidentId);
+ response=await api('/api/incidents','GET',undefined,admin);ok('Incident retains coordinates and unknown responders',response.body.incidents[0].latitude===31.95&&response.body.incidents[0].ambulance_team==='لم يتحدد بعد');
+ ok('Owner records volunteers and on-duty teams',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{...event,status:'جارٍ التدخل',ambulance_team:'متطوعون',civil_defense_team:'طاقم على رأس عمله',response_notes:'تأكيد اختبار'},admin)).status===200);
+ const {incidentMessage}=await import('../server/incident-model.ts');const message=incidentMessage(event);ok('Shared incident includes coordinates, map and agency without claiming dispatch',message.includes('31.950000, 35.460000')&&message.includes('https://www.google.com/maps?q=')&&message.includes(event.agency)&&message.includes('يحتاجان تأكيد'));
+ const {FIELD_CONTEXT_TYPES,featureSymbol}=await import('../src/map-symbols.ts');ok('Field context includes settlements, checkpoints and restrictions',FIELD_CONTEXT_TYPES.includes('بؤرة استيطانية')&&FIELD_CONTEXT_TYPES.includes('حاجز ثابت')&&FIELD_CONTEXT_TYPES.includes('منطقة وصول مقيّد'));
+ ok('Legacy classifications resolve distinct symbols',featureSymbol({kind:'POINT',category:'الصحة والإسعاف',subtype:'صيدلية'}).key==='pharmacy'&&featureSymbol({kind:'POINT',properties:{siteType:'مدرسة'}}).key==='school'&&featureSymbol({kind:'RESOURCE',properties:{resourceType:'حقيبة إسعاف'}}).key==='firstaid'&&featureSymbol({kind:'POINT',category:'السياق الميداني',subtype:'بؤرة استيطانية'}).key==='settlement');
  const polygon={type:'Polygon',coordinates:[[[35,31],[35.01,31],[35.01,31.01],[35,31]]]};
  response=await api('/api/data','POST',{name:'test-area',kind:'AREA',risk_type:'السيول',likelihood:4,impact:5,risk_score:999,geometry:polygon},admin);const feature=response.body.id;ok('Administrator can create an area',response.status===200);
  response=await api('/api/data','GET',undefined,admin);ok('Risk calculated by server as 4×5=20',response.body.features.find(f=>f.id===feature)?.risk_score===20);
@@ -32,6 +43,7 @@ try{
  ok('Owner can change visibility',(await api(`/api/data?id=${feature}`,'PATCH',{visible:false},admin)).status===200);response=await api('/api/data');ok('Hidden feature filtered on server',!response.body.features.some(f=>f.id===feature));
  ok('Owner can edit geometry',(await api(`/api/data?id=${feature}`,'PATCH',{geometry:{...polygon,coordinates:[[[35.1,31],[35.2,31],[35.2,31.1],[35.1,31]]]}},admin)).status===200);
  response=await api('/api/maps','POST',{name:'اختبار خريطة مستقلة',region:'منطقة اختبار',visible:false},admin);const map=response.body.id;ok('Owner can create a separate map',response.status===200&&map);ok('Private map cannot be read by visitors',(await api(`/api/data?map_id=${map}`)).status===404);
+ ok('Events scoped to their own map',(await api(`/api/incidents?map_id=${map}`,'GET',undefined,admin)).body.incidents.length===0);
  const fc={type:'FeatureCollection',features:[{type:'Feature',geometry:polygon,properties:{name:'imported area',kind:'AREA',likelihood:2,impact:4,risk_type:'السيول'}},{type:'Feature',geometry:{type:'Point',coordinates:[36,32]},properties:{name:'imported site',kind:'POINT'}}]};
  response=await api('/api/import-geojson','POST',{map_id:map,collection:fc},admin);ok('GeoJSON import handles areas and points',response.status===200&&response.body.count===2);
  const invalid=structuredClone(fc);invalid.features[1].geometry.coordinates=[999,99];ok('Invalid import rejected as a whole',(await api('/api/import-geojson','POST',{map_id:map,collection:invalid},admin)).status===400);
@@ -48,6 +60,7 @@ try{
  ok('Automatic full database backup exists',readdirSync(join(folder,'automatic-backups')).some(n=>n.endsWith('.sqlite')));
  await stop();await start();response=await api('/api/data','GET',undefined,admin);ok('Data and session persist after server restart',response.status===200&&response.body.features.length===41&&response.body.role==='admin');
  response=await api(`/api/data?map_id=${map}`,'GET',undefined,admin);ok('Second map persists after restart',response.body.features.length===2);
+ response=await api('/api/incidents','GET',undefined,admin);ok('Incident and responder data persist after restart',response.body.incidents.find(i=>i.id===incidentId)?.civil_defense_team==='طاقم على رأس عمله');
  ok('PWA manifest served',(await fetch(base+'/manifest.webmanifest')).ok);const sw=await(await fetch(base+'/sw.js')).text();ok('Service worker built with static assets and excludes API cache',sw.includes('/assets/')&&sw.includes("url.pathname.startsWith('/api/')")&&!sw.includes('__ASSETS__'));
  console.log(`${count} backend and persistence checks passed.`);
  const report={date:new Date().toISOString(),status:'passed',checks:count,results};writeFileSync('docs/backend-test-results.json',JSON.stringify(report,null,2));

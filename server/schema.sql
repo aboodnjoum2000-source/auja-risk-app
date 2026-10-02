@@ -79,3 +79,13 @@ CREATE INDEX IF NOT EXISTS features_map ON features(map_id,visible,deleted_at);
 CREATE INDEX IF NOT EXISTS sessions_email ON sessions(email);
 
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS incidents (
+ id TEXT PRIMARY KEY NOT NULL,
+ map_id TEXT NOT NULL REFERENCES maps(id),
+ payload TEXT NOT NULL,
+ created_by TEXT NOT NULL,
+ created_at TEXT NOT NULL,
+ updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS incidents_map ON incidents(map_id,updated_at);
