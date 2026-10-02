@@ -1,0 +1,4 @@
+import {env} from '../db.ts';
+import {getIdentity} from '../auth.ts';
+import {isSuper,canReadRow,canReview} from '../access.ts';
+export function GET(request:Request){const u=getIdentity(),id=new URL(request.url).searchParams.get('id');if(id){const row=env.DB.prepare('SELECT * FROM features WHERE id=?').bind(id).first<any>();if(!u||!canReview(u)||!row||!canReadRow(u,row))return Response.json({error:'سجل العنصر غير متاح.'},{status:403});return Response.json({logs:env.DB.prepare('SELECT * FROM audit_logs WHERE entity_type=\'feature\' AND entity_id=? ORDER BY created_at DESC LIMIT 100').bind(id).all().results})}if(!isSuper(u))return Response.json({error:'سجل النظام للمدير الأعلى.'},{status:403});return Response.json({logs:env.DB.prepare('SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 200').all().results})}

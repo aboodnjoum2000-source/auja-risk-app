@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS `features` (
 	`notes` text,
 	`geometry` text NOT NULL,
  `extra_data` text,
+ `metadata` text NOT NULL DEFAULT '{}',
+ `revision` integer NOT NULL DEFAULT 1,
 	`visible` integer DEFAULT 1 NOT NULL,
 	`created_by` text NOT NULL,
 	`created_at` text NOT NULL,
@@ -61,6 +63,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 	`active` integer DEFAULT 1 NOT NULL,
 	`created_at` text NOT NULL,
 	`password_hash` text,
+ `map_scope` text NOT NULL DEFAULT '[]',
  `last_login_at` text
 );
 
@@ -89,3 +92,7 @@ CREATE TABLE IF NOT EXISTS incidents (
  updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS incidents_map ON incidents(map_id,updated_at);
+
+CREATE TABLE IF NOT EXISTS schema_migrations(version TEXT PRIMARY KEY,applied_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS field_context(id TEXT PRIMARY KEY,map_id TEXT NOT NULL REFERENCES maps(id),name TEXT NOT NULL,geometry TEXT NOT NULL,payload TEXT NOT NULL,metadata TEXT NOT NULL,visible INTEGER NOT NULL DEFAULT 1,created_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,deleted_at TEXT);
+CREATE INDEX IF NOT EXISTS field_context_map ON field_context(map_id,deleted_at);

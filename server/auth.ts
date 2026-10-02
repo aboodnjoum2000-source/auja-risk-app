@@ -1,9 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { db, sqlite } from './db.ts';
+import { ROLE_LABELS } from './core-model.ts';
 import { OWNER_EMAIL, IS_PRODUCTION, PUBLIC_VIEWING } from './config.ts';
 
-export type Identity = { email: string; name: string; role: 'admin' | 'viewer' };
+export type Identity = { email: string; name: string; role: string; map_scope?: string[] };
 export const requestContext = new AsyncLocalStorage<Request>();
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -20,11 +21,12 @@ export function currentSession() {
   const request = requestContext.getStore();
   const token = request?.headers.get('cookie')?.split(';').map(s => s.trim()).find(s => s.startsWith('risk_session='))?.slice('risk_session='.length);
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
-  return db.prepare(`SELECT u.email,u.display_name,u.role,u.active,s.expires_at,s.token_hash FROM sessions s JOIN users u ON u.email=s.email WHERE s.token_hash=? AND s.expires_at>? AND u.active=1`).bind(hashToken(token), new Date().toISOString()).first<any>() || null;
+  return db.prepare(`SELECT u.email,u.display_name,u.role,u.map_scope,u.active,s.expires_at,s.token_hash FROM sessions s JOIN users u ON u.email=s.email WHERE s.token_hash=? AND s.expires_at>? AND u.active=1`).bind(hashToken(token), new Date().toISOString()).first<any>() || null;
 }
+function parseScope(raw:string){try{const v=JSON.parse(raw);return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch{return []}}
 export function getIdentity(): Identity | null {
   const session = currentSession();
-  return session ? { email: session.email, name: session.display_name, role: session.email === OWNER_EMAIL ? 'admin' : 'viewer' } : null;
+  return session ? { email: session.email, name: session.display_name, role: session.email === OWNER_EMAIL ? 'admin' : (ROLE_LABELS[session.role]?session.role:'viewer'),map_scope:parseScope(session.map_scope) } : null;
 }
 export function publicIdentity(): Identity | null { return PUBLIC_VIEWING ? { email: 'guest', name: 'زائر', role: 'viewer' } : null; }
 export function cookie(token: string, age = SESSION_SECONDS) {
@@ -46,7 +48,7 @@ export async function login(request: Request) {
     db.prepare('UPDATE users SET last_login_at=? WHERE email=?').bind(now, email),
     db.prepare('INSERT INTO audit_logs(id,actor_email,action,entity_type,created_at) VALUES(?,?,?,?,?)').bind(crypto.randomUUID(), email, 'login', 'session', now)
   ]);
-  return json({ ok: true, email, name: user.display_name, role: email === OWNER_EMAIL ? 'admin' : 'viewer' }, 200, cookie(token));
+  return json({ ok: true, email, name: user.display_name, role: email === OWNER_EMAIL ? 'admin' : (ROLE_LABELS[user.role]?user.role:'viewer') }, 200, cookie(token));
 }
 export function logout() {
   const session = currentSession(); if (session) db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(session.token_hash).run();

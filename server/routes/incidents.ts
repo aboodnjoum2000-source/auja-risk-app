@@ -1,8 +1,9 @@
 import {env} from '../db.ts';
+import {isSuper} from '../access.ts';
 import {getIdentity} from '../auth.ts';
 import {validateIncident} from '../incident-model.ts';
 const json=(body:any,status=200)=>Response.json(body,{status});
-function authorized(){return getIdentity()?.role==='admin'}
+function authorized(){return isSuper(getIdentity())}
 function decode(row:any){return {...JSON.parse(row.payload),id:row.id,map_id:row.map_id,created_at:row.created_at,updated_at:row.updated_at}}
 export function GET(request:Request){
  if(!authorized())return json({error:'سجل الأحداث متاح للإدارة فقط.'},403);

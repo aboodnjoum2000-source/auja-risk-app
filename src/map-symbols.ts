@@ -20,6 +20,7 @@ const paths = {
  evacuation:'<path d="M3 21V3h9v18M16 8l5 4-5 4M9 12h12"/>',
  operations:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4M6 11h3l2-4 3 8 2-4h2"/>',
  settlement:'<path d="m2 11 6-5 6 5M4 10v10h8V10m2-3 3-3 5 5M16 9v11h5V9M7 20v-5h2v5"/>',
+ police:'<path d="M12 2 3 6v7c0 5 9 9 9 9s9-4 9-9V6Z"/><path d="m12 6 1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5L9 16l.5-3.5L7 10l3.5-.5Z"/>',
  military:'<path d="M4 22V3m0 1h16l-4 5 4 5H4"/>',
  barrier:'<path d="M4 21V9m16 12V9M3 9h18v6H3ZM6 9l6 6m0-6 6 6"/>',
  restricted:'<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8Z M7 12h10"/>',
@@ -33,6 +34,8 @@ export function featureSymbol(f:SymbolFeature):MapSymbol {
  const type=f.subtype||f.properties?.siteType||f.properties?.resourceType||"";
  const text=type||f.category||"";
  const pick=(key:MapSymbol['key'],label:string,color:string):MapSymbol=>({key,label,color});
+ if(f.kind==='FIELD')return pick('context','تحديث ميداني مؤقت','#a96319');
+ if(/شرطة/.test(text))return pick('police','شرطة','#355797');
  if(f.kind==='EVENT')return pick(/إسعاف/.test(text)?'ambulance':/حريق/.test(text)?'fire':'context',`حدث: ${text}`,'#c34813');
  if(/صيدلية/.test(text))return pick('pharmacy','صيدلية','#267c55');
  if(/مستشفى|مركز طبي|مركز صحي/.test(text))return pick('hospital','مستشفى / مركز طبي','#b83d4d');
