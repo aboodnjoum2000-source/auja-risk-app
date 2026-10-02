@@ -1,5 +1,5 @@
-export const EVENT_TYPES=['إسعاف','حريق','إنقاذ','إخلاء','تدخل دفاع مدني آخر','إسعاف ودفاع مدني'];
-export const EVENT_AGENCIES=['الهلال الأحمر الفلسطيني','الدفاع المدني الفلسطيني','الهلال الأحمر والدفاع المدني'];
+export const EVENT_TYPES=['إسعاف','حريق','إنقاذ','إخلاء','تدخل دفاع مدني آخر','إسعاف ودفاع مدني','اعتداء مستوطنين','اعتداء جيش'];
+export const EVENT_AGENCIES=['الهلال الأحمر الفلسطيني','الدفاع المدني الفلسطيني','الهلال الأحمر والدفاع المدني','الارتباط العسكري','اللجنة الدولية للصليب الأحمر'];
 export const TEAM_TYPES=['لم يتحدد بعد','متطوعون','طاقم على رأس عمله','متطوعون وطاقم على رأس عمله','لم تتدخل هذه الجهة'];
 export const EVENT_STATUSES=['جديد','تم الإبلاغ','جارٍ التدخل','تم الإنجاز','ملغي','مغلق'];
 export type IncidentInput={event_type:string;agency:string;description:string;latitude:number;longitude:number;status:string;ambulance_team:string;civil_defense_team:string;response_notes:string};
