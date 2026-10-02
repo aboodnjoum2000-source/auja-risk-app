@@ -1,6 +1,6 @@
 export const SYSTEM_NAME='نظام GIS لإدارة المخاطر ودعم القرار الميداني';
 export const SYSTEM_CREDIT='تصميم وتطوير: فرقة التدخل السريع – طوارئ بلدة العوجا';
-export const SYSTEM_VERSION='0.2 Beta';
+export const SYSTEM_VERSION='0.3 Beta';
 export const ROLE_LABELS:Record<string,string>={viewer:'مشاهد عام',partner:'مشاهد شريك',editor:'محرر',reviewer:'مراجع',administrator:'مدير',super_admin:'مدير أعلى',admin:'المدير الأعلى / المالك'};
 export const DATA_STATUS:Record<string,string>={draft:'مسودة',pending_review:'بانتظار المراجعة',verified:'موثّق',published:'منشور',needs_verification:'يحتاج تحقق',outdated:'قديم / يحتاج تحديث',archived:'مؤرشف'};
 export const SENSITIVITY:Record<string,string>={public:'عام',internal:'داخلي',restricted:'مقيّد'};

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-02T14:00:18.917Z",
+  "status": "passed",
+  "checks": 15,
+  "results": [
+    "POINT map click preserves latitude/longitude order",
+    "POINT finishes without losing its geometry",
+    "POINT accepts reselection",
+    "RESOURCE map click preserves latitude/longitude order",
+    "RESOURCE finishes without losing its geometry",
+    "RESOURCE accepts reselection",
+    "Empty draft cannot be finished",
+    "Single point cannot finish a road",
+    "Two-point road finishes with valid coordinates",
+    "Two points cannot finish a hazard",
+    "Finishing closes polygon once",
+    "Finishing repeatedly does not duplicate closing point",
+    "Resuming finished polygon removes previous closing point",
+    "Resumed polygon can finish and pass server geometry validation",
+    "Repeated click does not create extra vertices"
+  ]
+}

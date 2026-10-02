@@ -1,7 +1,7 @@
 {
-  "date": "2026-10-02T03:10:01.867Z",
+  "date": "2026-10-02T14:00:57.365Z",
   "status": "passed",
-  "checks": 59,
+  "checks": 76,
   "results": [
     "Original 40 features imported on first boot",
     "Visitors receive no administration data",
@@ -60,6 +60,23 @@
     "Data and session persist after server restart",
     "Second map persists after restart",
     "Incident and responder data persist after restart",
+    "Guest cannot delete incidents",
+    "Viewer cannot delete incidents",
+    "Owner completes an incident with a partial status update",
+    "Completed incident is excluded from active map",
+    "Status-only change preserves coordinates and description",
+    "Old event update rejected",
+    "Cancelled incident supported",
+    "Cancelled incident excluded from active map",
+    "Incident can be reopened",
+    "Old delete request rejected",
+    "Owner soft-deletes an incident",
+    "Deleted event retained for recovery and hidden from active map",
+    "Deleted event cannot accidentally be edited",
+    "Restore event works",
+    "Restored event keeps description and responders",
+    "Invalid event state rejected",
+    "Lifecycle changes persist across restart",
     "PWA manifest served",
     "Service worker built with static assets and excludes API cache"
   ]

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {appendDrawingPoint,finishGeometry} from '../server/drawing.ts';
+import {validGeometry} from '../server/geometry.ts';
+const results=[];const ok=(name,condition)=>{assert.ok(condition,name);results.push(name)};
+for(const kind of ['POINT','RESOURCE']){const p=appendDrawingPoint(kind,null,[31.95,35.46]);ok(`${kind} map click preserves latitude/longitude order`,p.type==='Point'&&p.coordinates[0]===35.46&&p.coordinates[1]===31.95);ok(`${kind} finishes without losing its geometry`,validGeometry(finishGeometry(kind,p),kind));ok(`${kind} accepts reselection`,appendDrawingPoint(kind,p,[31.96,35.47]).coordinates[0]===35.47)}
+ok('Empty draft cannot be finished',finishGeometry('POINT',null)===null);
+let line=appendDrawingPoint('LINE',null,[31,35]);ok('Single point cannot finish a road',finishGeometry('LINE',line)===null);line=appendDrawingPoint('LINE',line,[32,36]);ok('Two-point road finishes with valid coordinates',validGeometry(finishGeometry('LINE',line),'LINE'));
+let area=appendDrawingPoint('AREA',null,[31,35]);area=appendDrawingPoint('AREA',area,[31,36]);ok('Two points cannot finish a hazard',finishGeometry('AREA',area)===null);area=appendDrawingPoint('AREA',area,[32,36]);area=finishGeometry('AREA',area);ok('Finishing closes polygon once',validGeometry(area,'AREA')&&area.coordinates[0].length===4);ok('Finishing repeatedly does not duplicate closing point',JSON.stringify(finishGeometry('AREA',area))===JSON.stringify(area));area=appendDrawingPoint('AREA',area,[32,35]);ok('Resuming finished polygon removes previous closing point',area.coordinates[0].length===4);ok('Resumed polygon can finish and pass server geometry validation',validGeometry(finishGeometry('AREA',area),'AREA'));ok('Repeated click does not create extra vertices',appendDrawingPoint('AREA',area,[32,35]).coordinates[0].length===4);
+writeFileSync('docs/drawing-test-results.json',JSON.stringify({date:new Date().toISOString(),status:'passed',checks:results.length,results},null,2));console.log(`${results.length} drawing checks passed.`);

@@ -61,6 +61,26 @@ try{
  await stop();await start();response=await api('/api/data','GET',undefined,admin);ok('Data and session persist after server restart',response.status===200&&response.body.features.length===41&&response.body.role==='admin');
  response=await api(`/api/data?map_id=${map}`,'GET',undefined,admin);ok('Second map persists after restart',response.body.features.length===2);
  response=await api('/api/incidents','GET',undefined,admin);ok('Incident and responder data persist after restart',response.body.incidents.find(i=>i.id===incidentId)?.civil_defense_team==='طاقم على رأس عمله');
+ // Incident lifecycle: preserve history while making completion, cancellation and deletion explicit.
+ const {isIncidentActive}=await import('../server/incident-model.ts');
+ ok('Guest cannot delete incidents',(await api(`/api/incidents?id=${incidentId}`,'DELETE')).status===403);
+ ok('Viewer cannot delete incidents',(await api(`/api/incidents?id=${incidentId}`,'DELETE',undefined,viewer)).status===403);
+ ok('Owner completes an incident with a partial status update',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{status:'تم الإنجاز'},admin)).status===200);
+ let eventNow=(await api('/api/incidents','GET',undefined,admin)).body.incidents.find(i=>i.id===incidentId);
+ ok('Completed incident is excluded from active map',!isIncidentActive(eventNow));
+ ok('Status-only change preserves coordinates and description',eventNow.latitude===event.latitude&&eventNow.longitude===event.longitude&&eventNow.description===event.description);
+ ok('Old event update rejected',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{status:'جديد',expected_updated_at:'2000-01-01T00:00:00.000Z'},admin)).status===409);
+ ok('Cancelled incident supported',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{status:'ملغي'},admin)).status===200);
+ eventNow=(await api('/api/incidents','GET',undefined,admin)).body.incidents.find(i=>i.id===incidentId);ok('Cancelled incident excluded from active map',!isIncidentActive(eventNow));
+ ok('Incident can be reopened',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{status:'جديد'},admin)).status===200);
+ ok('Old delete request rejected',(await api(`/api/incidents?id=${incidentId}&updated_at=old`,'DELETE',undefined,admin)).status===409);
+ ok('Owner soft-deletes an incident',(await api(`/api/incidents?id=${incidentId}`,'DELETE',undefined,admin)).status===200);
+ eventNow=(await api('/api/incidents','GET',undefined,admin)).body.incidents.find(i=>i.id===incidentId);ok('Deleted event retained for recovery and hidden from active map',eventNow.deleted_at&&!isIncidentActive(eventNow));
+ ok('Deleted event cannot accidentally be edited',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{status:'جديد'},admin)).status===409);
+ ok('Restore event works',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{action:'restore'},admin)).status===200);
+ eventNow=(await api('/api/incidents','GET',undefined,admin)).body.incidents.find(i=>i.id===incidentId);ok('Restored event keeps description and responders',!eventNow.deleted_at&&eventNow.description===event.description&&eventNow.civil_defense_team==='طاقم على رأس عمله'&&isIncidentActive(eventNow));
+ ok('Invalid event state rejected',(await api(`/api/incidents?id=${incidentId}`,'PATCH',{status:'invented'},admin)).status===400);
+ await stop();await start();eventNow=(await api('/api/incidents','GET',undefined,admin)).body.incidents.find(i=>i.id===incidentId);ok('Lifecycle changes persist across restart',eventNow.status==='جديد'&&!eventNow.deleted_at);
  ok('PWA manifest served',(await fetch(base+'/manifest.webmanifest')).ok);const sw=await(await fetch(base+'/sw.js')).text();ok('Service worker built with static assets and excludes API cache',sw.includes('/assets/')&&sw.includes("url.pathname.startsWith('/api/')")&&!sw.includes('__ASSETS__'));
  console.log(`${count} backend and persistence checks passed.`);
  const report={date:new Date().toISOString(),status:'passed',checks:count,results};writeFileSync('docs/backend-test-results.json',JSON.stringify(report,null,2));

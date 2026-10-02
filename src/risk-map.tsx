@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
-import { CircleMarker, Marker, Tooltip, ScaleControl, GeoJSON, MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { CircleMarker, Polyline, Marker, Tooltip, ScaleControl, GeoJSON, MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import { featureSymbol, symbolSvg } from "./map-symbols";
 import "leaflet/dist/leaflet.css";
@@ -18,10 +18,10 @@ export default function RiskMap({features,base,expanded,presenting,editable,draf
  return <MapContainer center={[31.73,35.46]} zoom={13} minZoom={8} maxZoom={19} scrollWheelZoom className="leaflet-map" zoomControl={false} attributionControl>
   {base==="satellite"?<TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" attribution="Tiles © Esri" maxZoom={19}/>:<TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap contributors" maxZoom={19}/>}
   <ScaleControl position="bottomleft" imperial={false}/><Controls/><Resize expanded={expanded}/><Focus features={features} selected={selected}/><Clicks active={editable} onClick={onMapClick}/>
-  {shapes.map(f=><GeoJSON key={f.id+JSON.stringify(f.geometry)+String(editable)} data={f.geometry as any} style={()=>({color:f.kind==="AREA"?(f.risk_level==="مرتفع"?"#e14c4c":f.risk_level==="متوسط"?"#e0a634":f.risk_level==="منخفض"?"#379b75":"#899aa6"):"#4d83c5",weight:selected===f.id?4:2,fillOpacity:f.kind==="AREA"?.22:.08,dashArray:f.kind==="LINE"?"":""})} onEachFeature={(_geo,layer)=>onEach(f,layer)}/>)}
-  {points.map(f=><Marker key={f.id} position={[f.geometry.coordinates[1],f.geometry.coordinates[0]]} icon={markerIcon(f,selected===f.id)} title={`${f.name} · ${featureSymbol(f).label}`} zIndexOffset={selected===f.id?500:0} eventHandlers={{click:()=>{if(!editable)onSelect(f)}}}><Tooltip direction="top"><span>{f.name}<br/>{f.subtype||featureSymbol(f).label}</span></Tooltip></Marker>)}
+  {shapes.map(f=><GeoJSON key={f.id+JSON.stringify(f.geometry)+String(editable)} data={f.geometry as any} interactive={!editable} style={()=>({color:f.kind==="AREA"?(f.risk_level==="مرتفع"?"#e14c4c":f.risk_level==="متوسط"?"#e0a634":f.risk_level==="منخفض"?"#379b75":"#899aa6"):"#4d83c5",weight:selected===f.id?4:2,fillOpacity:f.kind==="AREA"?.22:.08,dashArray:f.kind==="LINE"?"":""})} onEachFeature={(_geo,layer)=>onEach(f,layer)}/>)}
+  {points.map(f=><Marker key={f.id} position={[f.geometry.coordinates[1],f.geometry.coordinates[0]]} interactive={!editable} bubblingMouseEvents={editable} icon={markerIcon(f,selected===f.id)} title={`${f.name} · ${featureSymbol(f).label}`} zIndexOffset={selected===f.id?500:0} eventHandlers={{click:()=>{if(!editable)onSelect(f)}}}><Tooltip direction="top"><span>{f.name}<br/>{f.subtype||featureSymbol(f).label}</span></Tooltip></Marker>)}
   {draft?.type==="Point"&&<CircleMarker center={[draft.coordinates[1],draft.coordinates[0]]} radius={8} pathOptions={{color:"#fff",weight:2,fillColor:"#12a18e",fillOpacity:1}}/>}
-  {draft?.type==="LineString"&&draft.coordinates.length>0&&<GeoJSON key={JSON.stringify(draft)} data={draft as any} style={{color:"#12a18e",weight:3,dashArray:"6 5"}}/>}
-  {draft?.type==="Polygon"&&draft.coordinates?.[0]?.length>0&&<GeoJSON key={JSON.stringify(draft)} data={draft as any} style={{color:"#12a18e",weight:2,fillColor:"#12a18e",fillOpacity:.14,dashArray:"5 4"}}/>}
+  {draft&&['LineString','Polygon'].includes(draft.type)&&<Polyline positions={(draft.type==='Polygon'?draft.coordinates[0]:draft.coordinates).map((p:number[])=>[p[1],p[0]])} pathOptions={{color:'#12a18e',weight:3,dashArray:'6 5'}}/>}
+
  </MapContainer>
 }
