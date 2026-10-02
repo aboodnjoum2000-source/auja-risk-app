@@ -35,7 +35,7 @@ export function featureSymbol(f:SymbolFeature):MapSymbol {
  const text=type||f.category||"";
  const pick=(key:MapSymbol['key'],label:string,color:string):MapSymbol=>({key,label,color});
  if(f.kind==='FIELD')return pick('context','تحديث ميداني مؤقت','#a96319');
- if(/شرطة/.test(text))return pick('police','شرطة','#355797');
+ if(/شرطة/.test(text)||/شرطة/.test(f.properties?.operator||''))return pick('police','شرطة','#355797');
  if(f.kind==='EVENT')return pick(/إسعاف/.test(text)?'ambulance':/حريق/.test(text)?'fire':'context',`حدث: ${text}`,'#c34813');
  if(/صيدلية/.test(text))return pick('pharmacy','صيدلية','#267c55');
  if(/مستشفى|مركز طبي|مركز صحي/.test(text))return pick('hospital','مستشفى / مركز طبي','#b83d4d');

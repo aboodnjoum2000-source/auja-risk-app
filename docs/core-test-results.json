@@ -1,7 +1,7 @@
 {
-  "date": "2026-10-02T03:04:37.736Z",
+  "date": "2026-10-02T03:10:02.750Z",
   "status": "passed",
-  "checks": 50,
+  "checks": 51,
   "results": [
     "Owner authentication survives additive migration",
     "Legacy ID, name, geometry and extra properties preserved",
@@ -37,6 +37,7 @@
     "Restricted record hidden from editor",
     "Restricted record hidden from administrator",
     "Explicit scoped reviewer reads restricted record",
+    "Explicit partner grant does not expose unpublished restricted records",
     "Super-admin reads all maps",
     "Export enforces same sensitivity rules",
     "Export operation audited",
