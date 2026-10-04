@@ -1,7 +1,7 @@
 {
-  "date": "2026-10-02T14:00:58.553Z",
+  "date": "2026-10-04T20:53:03.300Z",
   "status": "passed",
-  "checks": 51,
+  "checks": 54,
   "results": [
     "Owner authentication survives additive migration",
     "Legacy ID, name, geometry and extra properties preserved",
@@ -41,6 +41,9 @@
     "Super-admin reads all maps",
     "Export enforces same sensitivity rules",
     "Export operation audited",
+    "Malformed field context rejected: null",
+    "Malformed field context rejected: []",
+    "Malformed field context rejected: 42",
     "Editor creates temporary field context with source and expiry",
     "Field context requires bounded lifetime",
     "Field reviewer cannot expand access",
