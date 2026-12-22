@@ -1,3 +1,4 @@
+import {ready,serialized} from './cloud.ts';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -26,6 +27,7 @@ if(!db.prepare("SELECT value FROM settings WHERE key='source_imported'").first()
  db.prepare("INSERT INTO settings(key,value) VALUES('source_imported',?)").bind(stamp).run();
 }
 
+await ready(sqlite);
 const root=resolve('dist');
 const routes: Record<string, any> = { '/api/export':exports, '/api/field-context':fieldContext, '/api/audit':audit, '/api/incidents':incidents, '/api/data':data, '/api/maps':maps, '/api/import-geojson':geojson, '/api/users':users, '/api/backups':backups, '/api/import-original-map':original, '/api/auth/login':{POST:login}, '/api/auth/logout':{POST:logout}, '/api/auth/me':{GET:me}, '/api/auth/password':{POST:changePassword} };
 const rates=new Map<string,{count:number;reset:number}>();
@@ -57,14 +59,14 @@ const server=createServer(async(req,res)=>{
       const headers=new Headers();for(const [key,value] of Object.entries(req.headers))if(value)headers.set(key,Array.isArray(value)?value.join(','):value);
       const body=Buffer.concat(chunks);
       const request=new Request(new URL(req.url||'/',APP_ORIGIN),{method,headers,...(body.length&&!['GET','HEAD'].includes(method)?{body}: {})});
-      return await requestContext.run(request,async()=>{
+      return send(await serialized(sqlite,()=>requestContext.run(request,async()=>{
         if(path==='/api/server-backup'&&method==='POST'){
-          if(!isSuper(getIdentity()))return send(Response.json({error:'صلاحية المالك مطلوبة.'},{status:403}),res);
-          await automaticBackup();return send(Response.json({ok:true}),res);
+          if(!isSuper(getIdentity()))return Response.json({error:'صلاحية المالك مطلوبة.'},{status:403});
+          await automaticBackup();return Response.json({ok:true});
         }
-        const handler=routes[path]?.[method];if(!handler)return send(Response.json({error:'المسار غير متاح.'},{status:404}),res);
-        return send(await handler(request),res);
-      });
+        const handler=routes[path]?.[method];if(!handler)return Response.json({error:'المسار غير متاح.'},{status:404});
+        return handler(request);
+      }),path==='/api/server-backup'&&method==='POST'),res);
     }
     if(!['GET','HEAD'].includes(method))return send(new Response('Method not allowed',{status:405}),res);
     let filename=resolve(root,`.${decodeURIComponent(path)}`);
