@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
-import { CircleMarker, Polyline, Marker, Tooltip, ScaleControl, GeoJSON, MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { CircleMarker, Polyline, Marker, Tooltip, ScaleControl, GeoJSON, MapContainer, ImageOverlay, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import { featureSymbol, symbolSvg } from "./map-symbols";
 import "leaflet/dist/leaflet.css";
@@ -15,8 +15,8 @@ function Clicks({active,onClick}:{active:boolean;onClick:(p:[number,number])=>vo
 export default function RiskMap({features,base,expanded,presenting,editable,draft,onMapClick,onFinishDrawing,selected,onSelect}:{features:F[];base:string;expanded:boolean;presenting?:boolean;editable:boolean;draft:any;onMapClick:(p:[number,number])=>void;onFinishDrawing:()=>void;selected:string|null;onSelect:(f:any)=>void}){
  const points=useMemo(()=>features.filter(f=>f.geometry?.type==="Point"),[features]);const shapes=useMemo(()=>features.filter(f=>f.geometry&&f.geometry.type!=="Point"),[features]);
  const onEach=(f:F,layer:L.Layer)=>{layer.on("click",()=>{if(!editable)onSelect(f)});if("bindTooltip" in layer){const label=document.createElement("span");label.textContent=f.name;(layer as any).bindTooltip(label,{direction:"top",sticky:true})}};
- return <MapContainer center={[31.73,35.46]} zoom={13} minZoom={8} maxZoom={19} scrollWheelZoom className="leaflet-map" zoomControl={false} attributionControl>
-  {base==="satellite"?<TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" attribution="Tiles © Esri" maxZoom={19}/>:<TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap contributors" maxZoom={19}/>}
+ return <MapContainer center={[31.95,35.432]} zoom={13} minZoom={8} maxZoom={19} scrollWheelZoom className="leaflet-map" zoomControl={false} attributionControl>
+  {base==="sentinel"?<ImageOverlay url="/auja-20261222.jpg" bounds={[[31.876,35.342],[32.024,35.522]]} pane="tilePane" attribution="Copernicus Sentinel-2A · 22/12/2026 · 10 m" alt="Modified Copernicus Sentinel data 2026, 36SYA 08:31 UTC"/>:base==="satellite"?<TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" attribution="Tiles © Esri" maxZoom={19}/>:<TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap contributors" maxZoom={19}/>}
   <ScaleControl position="bottomleft" imperial={false}/><Controls/><Resize expanded={expanded}/><Focus features={features} selected={selected}/><Clicks active={editable} onClick={onMapClick}/>
   {shapes.map(f=><GeoJSON key={f.id+JSON.stringify(f.geometry)+String(editable)} data={f.geometry as any} interactive={!editable} style={()=>({color:f.kind==="AREA"?(f.risk_level==="مرتفع"?"#e14c4c":f.risk_level==="متوسط"?"#e0a634":f.risk_level==="منخفض"?"#379b75":"#899aa6"):"#4d83c5",weight:selected===f.id?4:2,fillOpacity:f.kind==="AREA"?.22:.08,dashArray:f.kind==="LINE"?"":""})} onEachFeature={(_geo,layer)=>onEach(f,layer)}/>)}
   {points.map(f=><Marker key={f.id+String(editable)} position={[f.geometry.coordinates[1],f.geometry.coordinates[0]]} interactive={!editable} bubblingMouseEvents={editable} icon={markerIcon(f,selected===f.id)} title={`${f.name} · ${featureSymbol(f).label}`} zIndexOffset={selected===f.id?500:0} eventHandlers={{click:()=>{if(!editable)onSelect(f)}}}><Tooltip direction="top"><span>{f.name}<br/>{f.subtype||featureSymbol(f).label}</span></Tooltip></Marker>)}

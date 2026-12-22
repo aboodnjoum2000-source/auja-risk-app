@@ -32,7 +32,7 @@ const root=resolve('dist');
 const routes: Record<string, any> = { '/api/export':exports, '/api/field-context':fieldContext, '/api/audit':audit, '/api/incidents':incidents, '/api/data':data, '/api/maps':maps, '/api/import-geojson':geojson, '/api/users':users, '/api/backups':backups, '/api/import-original-map':original, '/api/auth/login':{POST:login}, '/api/auth/logout':{POST:logout}, '/api/auth/me':{GET:me}, '/api/auth/password':{POST:changePassword} };
 const rates=new Map<string,{count:number;reset:number}>();
 function limited(key:string,limit:number,windowMs:number){const now=Date.now();const item=rates.get(key);if(!item||item.reset<now){rates.set(key,{count:1,reset:now+windowMs});return false}item.count++;return item.count>limit}
-const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json','.ico':'image/x-icon'};
+const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json','.ico':'image/x-icon'};
 const securityHeaders={
   'X-Robots-Tag':'noindex, nofollow', 'X-Content-Type-Options':'nosniff', 'Referrer-Policy':'strict-origin-when-cross-origin', 'X-Frame-Options':'DENY',
   'Permissions-Policy':'geolocation=(self), camera=(), microphone=()',

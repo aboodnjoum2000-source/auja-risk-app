@@ -1,5 +1,5 @@
-const CACHE='risk-shell-7c8284c69853';
-const ASSETS=["/assets/index-3422100200d4.js","/assets/index-DZwGaznp.css","/favicon.svg","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png","/icons/source.svg","/index.html","/manifest.webmanifest","/team-logo.png"];
+const CACHE='risk-shell-092e43503e1b';
+const ASSETS=["/assets/index-DZwGaznp.css","/assets/index-jJV0A7Yl.js","/auja-20261222.jpg","/favicon.svg","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png","/icons/source.svg","/index.html","/manifest.webmanifest","/team-logo.png"];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('risk-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{

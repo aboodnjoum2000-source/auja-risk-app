@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 rmSync('dist/assets',{recursive:true,force:true});
 const result=spawnSync(process.execPath,['node_modules/vite/bin/vite.js','build','--configLoader','native'],{stdio:'inherit'});if(result.status!==0)process.exit(result.status||1);
-const files=readdirSync('dist',{recursive:true}).filter(f=>!f.endsWith('sw.js')&&/\.(js|css|html|svg|png|webmanifest)$/.test(f)).map(f=>'/'+f.replaceAll('\\','/'));
+const files=readdirSync('dist',{recursive:true}).filter(f=>!f.endsWith('sw.js')&&/\.(js|css|html|svg|jpg|png|webmanifest)$/.test(f)).map(f=>'/'+f.replaceAll('\\','/'));
 const hash=createHash('sha256').update(readFileSync('public/sw.js'));
 for(const path of files.sort())hash.update(path).update(readFileSync('dist'+path));
 const version=hash.digest('hex').slice(0,12);
