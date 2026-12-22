@@ -32,7 +32,7 @@ const rates=new Map<string,{count:number;reset:number}>();
 function limited(key:string,limit:number,windowMs:number){const now=Date.now();const item=rates.get(key);if(!item||item.reset<now){rates.set(key,{count:1,reset:now+windowMs});return false}item.count++;return item.count>limit}
 const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json','.ico':'image/x-icon'};
 const securityHeaders={
-  'X-Content-Type-Options':'nosniff', 'Referrer-Policy':'strict-origin-when-cross-origin', 'X-Frame-Options':'DENY',
+  'X-Robots-Tag':'noindex, nofollow', 'X-Content-Type-Options':'nosniff', 'Referrer-Policy':'strict-origin-when-cross-origin', 'X-Frame-Options':'DENY',
   'Permissions-Policy':'geolocation=(self), camera=(), microphone=()',
   'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://*.tile.openstreetmap.org; connect-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 };
@@ -42,7 +42,10 @@ const server=createServer(async(req,res)=>{
     const ip=process.env.TRUST_PROXY==='true'?String(req.headers['x-forwarded-for']||req.socket.remoteAddress).split(',')[0].trim():req.socket.remoteAddress||'local';
     if(limited(`all:${ip}`,600,60_000))return send(Response.json({error:'طلبات كثيرة؛ حاول بعد قليل.'},{status:429}),res);
     const path=new URL(req.url||'/',APP_ORIGIN).pathname;const method=req.method||'GET';
-    if(path==='/health'&&method==='GET')return send(Response.json({status:'ok'}),res);
+    if(path==='/health' && (method==='GET'||method==='HEAD')){
+      const ready=sqlite.prepare("SELECT 1 FROM settings WHERE key='source_imported'").get();
+      return send(Response.json({status:ready?'ok':'unavailable'},{status:ready?200:503}),res);
+    }
     if(path.startsWith('/api/')){
       if(!['GET','HEAD'].includes(method)){
         const origin=req.headers.origin;
@@ -68,7 +71,7 @@ const server=createServer(async(req,res)=>{
     if(!filename.startsWith(root+sep))filename=resolve(root,'index.html');
     try{if((await stat(filename)).isDirectory())filename=resolve(filename,'index.html')}catch{if(extname(path))return send(new Response('Not found',{status:404}),res);filename=resolve(root,'index.html')}
     const file=await readFile(filename);const isAsset=path.startsWith('/assets/');
-    res.writeHead(200,{...securityHeaders,'Content-Type':mime[extname(filename)]||'application/octet-stream','Cache-Control':isAsset?'public,max-age=31536000,immutable':'no-cache',...(path==='/sw.js'?{'Service-Worker-Allowed':'/'}:{})});res.end(method==='HEAD'?undefined:file);
+    res.writeHead(200,{...securityHeaders,'Content-Type':file[0]===255&&file[1]===216?'image/jpeg':mime[extname(filename)]||'application/octet-stream','Cache-Control':isAsset?'public,max-age=31536000,immutable':'no-cache',...(path==='/sw.js'?{'Service-Worker-Allowed':'/'}:{})});res.end(method==='HEAD'?undefined:file);
   }catch(error){console.error('Request failed',error);if(!res.headersSent)await send(Response.json({error:'تعذر إتمام الطلب.'},{status:500}),res)}
 });
 server.listen(PORT,'0.0.0.0',()=>console.log(`Risk app server ready on port ${PORT}.`));
