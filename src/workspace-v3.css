@@ -33,3 +33,8 @@
 .workspace-v3 .base-dock .base-switch{display:grid!important;grid-template-columns:1fr 1fr;gap:4px;width:100%}
 .workspace-v3 .base-switch button{font-size:12px;min-height:42px;padding:4px;white-space:normal}
 .workspace-v3 .base-dock .dock-panel{padding-top:40px}
+.system-credit{white-space:pre-line;direction:rtl;line-height:1.8;text-wrap:balance}
+.gate-card .eyebrow{font-size:16px;color:#ad1722;font-weight:bold;letter-spacing:normal}
+.workspace-v3 .topbar .team-logo,.gate-card>.team-logo,.workspace-v3 .section-panel>.team-logo{border:0;border-radius:50%;background:white;padding:2px;object-fit:contain}
+.workspace-v3 .brand small{direction:rtl;line-height:1.4;white-space:normal;text-wrap:balance}
+@media(max-width:520px){.workspace-v3 .brand small{font-size:9px}.workspace-v3 .brand strong{font-size:10px;line-height:1.25}}
