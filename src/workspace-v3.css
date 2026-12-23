@@ -38,3 +38,45 @@
 .workspace-v3 .topbar .team-logo,.gate-card>.team-logo,.workspace-v3 .section-panel>.team-logo{border:0;border-radius:50%;background:white;padding:2px;object-fit:contain}
 .workspace-v3 .brand small{direction:rtl;line-height:1.4;white-space:normal;text-wrap:balance}
 @media(max-width:520px){.workspace-v3 .brand small{font-size:9px}.workspace-v3 .brand strong{font-size:10px;line-height:1.25}}
+
+/* Keep map menus inside the usable viewport in both writing directions. */
+.workspace-v3 .legend-dock .dock-panel{right:0;left:auto}
+.workspace-v3 .base-dock .dock-panel{left:0;right:auto}
+.workspace-v3.presenting .legend-dock .dock-close{display:grid}
+.workspace-v3 .dock-panel{padding-top:50px}
+.workspace-v3 .dock-panel .dock-close{width:42px;justify-content:center}
+.workspace-v3 .dock-panel,.workspace-v3 .quick-panel,.workspace-v3 .sidebar,.workspace-v3 .edit-drawer{overscroll-behavior:contain;overflow-y:auto}
+.workspace-v3 .nav-shade{position:fixed;inset:0;background:#102e4059;border:0;z-index:1449}
+.workspace-v3 .sidebar.show{max-width:calc(100vw - 48px);overflow-y:auto}
+.workspace-v3.map-first .map-tool-dock:has(.quick-panel,.dock-panel){z-index:1410}
+.workspace-v3.map-first .map-tool-dock .quick-panel,.workspace-v3.map-first .more-tools-dock .dock-panel,.workspace-v3.map-first .map-settings-dock .dock-panel{max-height:calc(100dvh - 156px)}
+.workspace-v3 .map-card:has(.dock-panel) .map-toolbar:has(.dock-panel),.workspace-v3 .legend-dock:has(.dock-panel){z-index:1310}
+@media(max-width:700px),(max-height:480px){
+.workspace-v3.map-first :is(.map-tool-dock,.map-settings-dock,.legend-dock,.base-dock) :is(.quick-panel,.dock-panel),
+.workspace-v3 .map-expanded :is(.legend-dock,.base-dock) .dock-panel{
+position:fixed;inset:88px 10px auto auto;width:min(360px,100vw - 20px);max-width:none;min-width:0;max-height:calc(100dvh - 158px - env(safe-area-inset-bottom));overflow:auto;box-shadow:0 6px 30px #13293455}
+.workspace-v3.map-first :is(.map-settings-dock,.base-dock) .dock-panel{right:auto;left:10px}
+.workspace-v3 .map-card:has(.dock-panel) :is(.map-toolbar,.legend-dock):has(.dock-panel){z-index:1420}
+.workspace-v3:has(.map-card .dock-panel) :is(.map-tool-dock,.map-settings-dock):not(:has(.dock-panel)){visibility:hidden}
+.workspace-v3 .quick-panel-heading{position:sticky;top:-16px;background:white;z-index:3}
+.workspace-v3 .map-expanded :is(.legend-dock,.base-dock) .dock-panel{top:86px;max-height:calc(100dvh - 96px)}
+}
+@media(max-height:480px){
+.workspace-v3.map-first :is(.map-tool-dock,.map-settings-dock,.legend-dock,.base-dock) :is(.quick-panel,.dock-panel){top:86px;max-height:calc(100dvh - 96px)}
+.workspace-v3.map-first .north-arrow,.workspace-v3.map-first .map-badges{display:none}
+}
+@media(max-width:700px),(max-height:480px){
+.workspace-v3:has(.legend-dock .dock-panel,.base-dock .dock-panel) .map-tool-dock,
+.workspace-v3:has(.map-settings-dock .dock-panel) .map-tool-dock,
+.workspace-v3:has(.map-tool-dock .quick-panel,.map-tool-dock .dock-panel) .map-settings-dock{display:none}
+.workspace-v3 .dock-panel,.workspace-v3 .quick-panel{animation:none;transition:none}
+}
+.workspace-v3:has(.map-expanded) :is(.mobile-bottom,.map-tool-dock,.map-settings-dock){display:none}
+.workspace-v3 .sidebar:not(.show){visibility:hidden}
+@media(max-height:480px) and (max-width:650px){
+.workspace-v3.map-first :is(.map-tool-dock,.map-settings-dock,.legend-dock,.base-dock) :is(.quick-panel,.dock-panel){max-height:calc(100dvh - 152px - env(safe-area-inset-bottom))}
+.workspace-v3.map-first .map-controls{top:65px;display:flex;flex-direction:row}
+.workspace-v3.map-first .map-controls{left:auto;right:10px}
+.workspace-v3.map-first .map-settings-dock{top:145px}
+.workspace-v3.map-first .detail-source{display:none}
+}

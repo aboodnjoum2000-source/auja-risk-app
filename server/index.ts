@@ -60,6 +60,10 @@ const server=createServer(async(req,res)=>{
       const body=Buffer.concat(chunks);
       const request=new Request(new URL(req.url||'/',APP_ORIGIN),{method,headers,...(body.length&&!['GET','HEAD'].includes(method)?{body}: {})});
       return send(await serialized(sqlite,()=>requestContext.run(request,async()=>{
+        if(path==='/api/status'&&method==='GET'){
+          if(!getIdentity())return Response.json({error:'سجّل الدخول'},{status:401});
+          return Response.json(sqlite.prepare("SELECT total_changes() AS revision").get(),{headers:{'cache-control':'no-store'}});
+        }
         if(path==='/api/server-backup'&&method==='POST'){
           if(!isSuper(getIdentity()))return Response.json({error:'صلاحية المالك مطلوبة.'},{status:403});
           await automaticBackup();return Response.json({ok:true});
