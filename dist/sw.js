@@ -1,5 +1,5 @@
-const CACHE='risk-shell-d78c502a8223';
-const ASSETS=["/assets/index-BU90hJ_6.js","/assets/index-CT8riXSx.css","/auja-20261222.jpg","/favicon.svg","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png","/icons/prcs-192.png","/icons/prcs-512.png","/icons/prcs-maskable.png","/icons/source.svg","/index.html","/manifest.webmanifest","/prcs.png","/team-logo.png"];
+const CACHE='risk-shell-0dde17515dd4';
+const ASSETS=["/assets/index-CT8riXSx.css","/assets/index-D_iU-uIF.js","/auja-20261222.jpg","/favicon.svg","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png","/icons/prcs-192.png","/icons/prcs-512.png","/icons/prcs-maskable.png","/icons/source.svg","/index.html","/manifest.webmanifest","/prcs.png","/team-logo.png"];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('risk-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{
